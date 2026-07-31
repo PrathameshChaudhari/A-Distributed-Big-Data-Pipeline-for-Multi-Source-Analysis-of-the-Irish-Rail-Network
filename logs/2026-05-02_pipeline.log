@@ -1,0 +1,12 @@
+2026-05-02 00:19:25,668 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-05-02 00:19:25,669 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-05-02 00:19:25,669 | INFO     | pipeline_runner | ============================================================
+2026-05-02 00:19:25,670 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-05-02 00:19:25,670 | INFO     | pipeline_runner | ============================================================
+2026-05-02 00:19:26,177 | INFO     | batch.ingest | Azure Blob containers verified/created
+2026-05-02 00:19:26,181 | INFO     | batch.ingest | Uploading GTFS zip to Azure Blob...
+2026-05-02 00:19:28,773 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/GTFS_Realtime.zip (84541.0 KB)
+2026-05-02 00:19:28,780 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-05-02 00:19:28,836 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/stops.txt (613.3 KB)
+2026-05-02 00:19:28,908 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/routes.txt (24.0 KB)
+2026-05-02 00:19:29,185 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/trips.txt (10374.5 KB)

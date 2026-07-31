@@ -1,0 +1,1191 @@
+2026-04-29 11:59:36,383 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 11:59:36,384 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 11:59:36,384 | INFO     | pipeline_runner | ============================================================
+2026-04-29 11:59:36,385 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 11:59:36,385 | INFO     | pipeline_runner | ============================================================
+2026-04-29 11:59:38,932 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+RequestId:b490d6fc-001e-00f8-31cf-d771bf000000
+Time:2026-04-29T11:59:37.2255613Z
+ErrorCode:NoAuthenticationInformation
+Content: <?xml version="1.0" encoding="utf-8"?><Error><Code>NoAuthenticationInformation</Code><Message>Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+RequestId:b490d6fc-001e-00f8-31cf-d771bf000000
+Time:2026-04-29T11:59:37.2255613Z</Message></Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 130, in main
+    run_ingestion()
+  File "/app/pipeline_runner.py", line 44, in run_ingestion
+    result = upload_raw_datasets()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/ingest.py", line 56, in upload_raw_datasets
+    uri = upload_file(LOCAL_RAW["gtfs_zip"], "gtfs/GTFS_Realtime.zip")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 148, in upload_block_blob
+    block_ids = upload_data_chunks(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/uploads.py", line 77, in upload_data_chunks
+    range_ids = [uploader.process_chunk(result) for result in uploader.get_chunk_streams()]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/uploads.py", line 77, in <listcomp>
+    range_ids = [uploader.process_chunk(result) for result in uploader.get_chunk_streams()]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/uploads.py", line 193, in process_chunk
+    return self._upload_chunk_with_progress(chunk_offset, chunk_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/uploads.py", line 209, in _upload_chunk_with_progress
+    range_id = self._upload_chunk(chunk_offset, chunk_data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/uploads.py", line 258, in _upload_chunk
+    self.service.stage_block(
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_generated/operations/_block_blob_operations.py", line 1227, in stage_block
+    map_error(status_code=response.status_code, response=response, error_map=error_map)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/exceptions.py", line 163, in map_error
+    raise error
+azure.core.exceptions.ClientAuthenticationError: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+RequestId:b490d6fc-001e-00f8-31cf-d771bf000000
+Time:2026-04-29T11:59:37.2255613Z
+ErrorCode:NoAuthenticationInformation
+Content: <?xml version="1.0" encoding="utf-8"?><Error><Code>NoAuthenticationInformation</Code><Message>Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+RequestId:b490d6fc-001e-00f8-31cf-d771bf000000
+Time:2026-04-29T11:59:37.2255613Z</Message></Error>
+2026-04-29 12:02:02,775 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:02:02,775 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:02:02,776 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:02:02,777 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:02:02,777 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:02:03,158 | ERROR    | pipeline_runner | Pipeline failed: The API version 2024-05-04 is not supported by Azurite. Please upgrade Azurite to latest version and retry. If you are using Azurite in Visual Studio, please check you have installed latest Visual Studio patch. Azurite command line parameter "--skipApiVersionCheck" or Visual Studio Code configuration "Skip Api Version Check" can skip this error. 
+RequestId:76ec2535-5df2-42f0-a98f-91c6d18b51e3
+Time:2026-04-29T12:02:03.154Z
+ErrorCode:InvalidHeaderValue
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>InvalidHeaderValue</Code>
+  <Message>The API version 2024-05-04 is not supported by Azurite. Please upgrade Azurite to latest version and retry. If you are using Azurite in Visual Studio, please check you have installed latest Visual Studio patch. Azurite command line parameter "--skipApiVersionCheck" or Visual Studio Code configuration "Skip Api Version Check" can skip this error. 
+RequestId:76ec2535-5df2-42f0-a98f-91c6d18b51e3
+Time:2026-04-29T12:02:03.154Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 130, in main
+    run_ingestion()
+  File "/app/pipeline_runner.py", line 44, in run_ingestion
+    result = upload_raw_datasets()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/ingest.py", line 56, in upload_raw_datasets
+    uri = upload_file(LOCAL_RAW["gtfs_zip"], "gtfs/GTFS_Realtime.zip")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: The API version 2024-05-04 is not supported by Azurite. Please upgrade Azurite to latest version and retry. If you are using Azurite in Visual Studio, please check you have installed latest Visual Studio patch. Azurite command line parameter "--skipApiVersionCheck" or Visual Studio Code configuration "Skip Api Version Check" can skip this error. 
+RequestId:76ec2535-5df2-42f0-a98f-91c6d18b51e3
+Time:2026-04-29T12:02:03.154Z
+ErrorCode:InvalidHeaderValue
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>InvalidHeaderValue</Code>
+  <Message>The API version 2024-05-04 is not supported by Azurite. Please upgrade Azurite to latest version and retry. If you are using Azurite in Visual Studio, please check you have installed latest Visual Studio patch. Azurite command line parameter "--skipApiVersionCheck" or Visual Studio Code configuration "Skip Api Version Check" can skip this error. 
+RequestId:76ec2535-5df2-42f0-a98f-91c6d18b51e3
+Time:2026-04-29T12:02:03.154Z</Message>
+</Error>
+2026-04-29 12:04:30,312 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:04:30,313 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:04:30,313 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:04:30,314 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:04:30,314 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:04:30,729 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1e101d03-96aa-4afc-86d3-aa786ac5fb35
+Time:2026-04-29T12:04:30.721Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1e101d03-96aa-4afc-86d3-aa786ac5fb35
+Time:2026-04-29T12:04:30.721Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 130, in main
+    run_ingestion()
+  File "/app/pipeline_runner.py", line 44, in run_ingestion
+    result = upload_raw_datasets()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/ingest.py", line 56, in upload_raw_datasets
+    uri = upload_file(LOCAL_RAW["gtfs_zip"], "gtfs/GTFS_Realtime.zip")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1e101d03-96aa-4afc-86d3-aa786ac5fb35
+Time:2026-04-29T12:04:30.721Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1e101d03-96aa-4afc-86d3-aa786ac5fb35
+Time:2026-04-29T12:04:30.721Z</Message>
+</Error>
+2026-04-29 12:07:29,971 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:07:29,972 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:07:29,973 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:07:29,974 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:07:29,974 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:07:30,313 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:fea61f06-f947-4392-bbba-0f9190259237
+Time:2026-04-29T12:07:30.307Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:fea61f06-f947-4392-bbba-0f9190259237
+Time:2026-04-29T12:07:30.307Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 130, in main
+    run_ingestion()
+  File "/app/pipeline_runner.py", line 44, in run_ingestion
+    result = upload_raw_datasets()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/ingest.py", line 56, in upload_raw_datasets
+    uri = upload_file(LOCAL_RAW["gtfs_zip"], "gtfs/GTFS_Realtime.zip")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:fea61f06-f947-4392-bbba-0f9190259237
+Time:2026-04-29T12:07:30.307Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:fea61f06-f947-4392-bbba-0f9190259237
+Time:2026-04-29T12:07:30.307Z</Message>
+</Error>
+2026-04-29 12:10:58,968 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:10:58,970 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:10:58,971 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:10:58,972 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:10:58,973 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:10:58,995 | INFO     | batch.ingest | GTFS zip found: /app/data/raw/GTFS_Realtime.zip
+2026-04-29 12:10:59,006 | INFO     | batch.ingest | Extracting GTFS archive (/app/data/raw/GTFS_Realtime.zip) -> /app/data/raw/gtfs_extracted
+2026-04-29 12:11:17,099 | INFO     | batch.ingest | GTFS extraction complete - 9 files
+2026-04-29 12:11:17,450 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:80d3c6d3-6d0b-4ccb-970b-9a56b38cd906
+Time:2026-04-29T12:11:17.444Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:80d3c6d3-6d0b-4ccb-970b-9a56b38cd906
+Time:2026-04-29T12:11:17.444Z</Message>
+</Error>
+2026-04-29 12:11:17,493 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b808d707-9d25-476a-8e66-a2df2b7dafa1
+Time:2026-04-29T12:11:17.489Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b808d707-9d25-476a-8e66-a2df2b7dafa1
+Time:2026-04-29T12:11:17.489Z</Message>
+</Error>
+2026-04-29 12:11:17,537 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:f7d5709e-3038-4207-b8f3-964635544992
+Time:2026-04-29T12:11:17.534Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:f7d5709e-3038-4207-b8f3-964635544992
+Time:2026-04-29T12:11:17.534Z</Message>
+</Error>
+2026-04-29 12:11:17,842 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:829f21c2-7f32-455a-a973-aabbb7573d0f
+Time:2026-04-29T12:11:17.831Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:829f21c2-7f32-455a-a973-aabbb7573d0f
+Time:2026-04-29T12:11:17.831Z</Message>
+</Error>
+2026-04-29 12:11:17,843 | INFO     | batch.ingest | Ingestion complete - 4 datasets ready
+2026-04-29 12:11:17,844 | INFO     | pipeline_runner | Ingestion complete: 4 datasets uploaded
+2026-04-29 12:11:17,845 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:11:17,845 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-29 12:11:17,846 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:11:18,167 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=spark://spark-master:7077
+2026-04-29 12:11:21,322 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:11:21,338 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-29 12:11:23,383 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-29 12:11:23,489 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-29 12:11:23,582 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-29 12:11:25,823 | ERROR    | batch.gtfs_processor | GTFS pipeline failed: An error occurred while calling o113.count.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.22.0.8 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+Caused by: java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Traceback (most recent call last):
+  File "/app/batch/gtfs_processor.py", line 247, in run_gtfs_pipeline
+    stops.count(), routes.count(), trips.count(), "large"
+    ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 1238, in count
+    return int(self._jdf.count())
+               ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o113.count.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.22.0.8 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+Caused by: java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+2026-04-29 12:11:25,831 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:11:26,117 | ERROR    | pipeline_runner | Pipeline failed: An error occurred while calling o113.count.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.22.0.8 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+Caused by: java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 131, in main
+    run_gtfs_batch()
+  File "/app/pipeline_runner.py", line 53, in run_gtfs_batch
+    run_gtfs_pipeline()
+  File "/app/batch/gtfs_processor.py", line 247, in run_gtfs_pipeline
+    stops.count(), routes.count(), trips.count(), "large"
+    ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 1238, in count
+    return int(self._jdf.count())
+               ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o113.count.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.22.0.8 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+Caused by: java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = 553100815431272095, local class serialVersionUID = -6188971942555435033
+	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+2026-04-29 12:13:47,837 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:13:47,838 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:13:47,839 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:13:47,839 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:13:47,840 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:13:47,852 | INFO     | batch.ingest | GTFS zip found: /app/data/raw/GTFS_Realtime.zip
+2026-04-29 12:13:47,856 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-29 12:13:48,181 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:5cc3d4ef-672d-4c24-909d-01fc3d6a67f9
+Time:2026-04-29T12:13:48.177Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:5cc3d4ef-672d-4c24-909d-01fc3d6a67f9
+Time:2026-04-29T12:13:48.177Z</Message>
+</Error>
+2026-04-29 12:13:48,210 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b17c9835-eeda-4c6d-a225-7afad8649318
+Time:2026-04-29T12:13:48.206Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b17c9835-eeda-4c6d-a225-7afad8649318
+Time:2026-04-29T12:13:48.206Z</Message>
+</Error>
+2026-04-29 12:13:48,237 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:73afa707-f388-44c0-a1c3-93a8dfbff07b
+Time:2026-04-29T12:13:48.235Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:73afa707-f388-44c0-a1c3-93a8dfbff07b
+Time:2026-04-29T12:13:48.235Z</Message>
+</Error>
+2026-04-29 12:13:48,436 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:98cda310-8f82-4fb7-ad4f-8cd6c28d950c
+Time:2026-04-29T12:13:48.428Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:98cda310-8f82-4fb7-ad4f-8cd6c28d950c
+Time:2026-04-29T12:13:48.428Z</Message>
+</Error>
+2026-04-29 12:13:48,437 | INFO     | batch.ingest | Ingestion complete - 4 datasets ready
+2026-04-29 12:13:48,437 | INFO     | pipeline_runner | Ingestion complete: 4 datasets uploaded
+2026-04-29 12:13:48,438 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:13:48,438 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-29 12:13:48,439 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:13:48,712 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-29 12:13:51,289 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:13:51,304 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-29 12:13:52,631 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-29 12:13:52,720 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-29 12:13:52,839 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-29 12:13:56,445 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-29 12:13:56,445 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-29 12:13:58,137 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-29 12:13:58,138 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-29 12:13:58,282 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-29 12:13:58,283 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-29 12:13:59,960 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-29 12:13:59,961 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-29 12:14:00,707 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-29 12:14:01,142 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-29 12:14:01,144 | INFO     | batch.gtfs_processor | Writing Parquet → /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-29 12:14:02,031 | ERROR    | batch.gtfs_processor | GTFS pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/batch/gtfs_processor.py", line 260, in run_gtfs_pipeline
+    write_to_azure(a1, "gtfs/analysis/route_type_distribution")
+  File "/app/batch/gtfs_processor.py", line 221, in write_to_azure
+    upload_directory(local_out, blob_path, container=AZURE_CONTAINER_PROCESSED)
+  File "/app/utils/azure_utils.py", line 124, in upload_directory
+    uris.append(upload_file(local_path, blob_name, container))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z</Message>
+</Error>
+2026-04-29 12:14:02,038 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:14:02,181 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 131, in main
+    run_gtfs_batch()
+  File "/app/pipeline_runner.py", line 53, in run_gtfs_batch
+    run_gtfs_pipeline()
+  File "/app/batch/gtfs_processor.py", line 260, in run_gtfs_pipeline
+    write_to_azure(a1, "gtfs/analysis/route_type_distribution")
+  File "/app/batch/gtfs_processor.py", line 221, in write_to_azure
+    upload_directory(local_out, blob_path, container=AZURE_CONTAINER_PROCESSED)
+  File "/app/utils/azure_utils.py", line 124, in upload_directory
+    uris.append(upload_file(local_path, blob_name, container))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/utils/azure_utils.py", line 60, in upload_file
+    blob_client.upload_blob(data, overwrite=True)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_client.py", line 775, in upload_blob
+    return upload_block_blob(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_upload_helpers.py", line 192, in upload_block_blob
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a664d1f7-fc5b-4c97-8825-f1584b04cfba
+Time:2026-04-29T12:14:02.029Z</Message>
+</Error>
+2026-04-29 12:18:53,085 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:18:53,087 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:18:53,087 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:18:53,088 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:18:53,091 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:18:53,106 | INFO     | batch.ingest | GTFS zip found: /app/data/raw/GTFS_Realtime.zip
+2026-04-29 12:18:53,111 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-29 12:18:53,470 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:e22b00b1-a7fe-4641-9fe2-eb8f44986c56
+Time:2026-04-29T12:18:53.466Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:e22b00b1-a7fe-4641-9fe2-eb8f44986c56
+Time:2026-04-29T12:18:53.466Z</Message>
+</Error>
+2026-04-29 12:18:53,500 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:6e279150-85e9-48bf-aabb-b709f2b187f0
+Time:2026-04-29T12:18:53.497Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:6e279150-85e9-48bf-aabb-b709f2b187f0
+Time:2026-04-29T12:18:53.497Z</Message>
+</Error>
+2026-04-29 12:18:53,526 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:48ae2bb6-407d-4708-b528-1910656d079a
+Time:2026-04-29T12:18:53.524Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:48ae2bb6-407d-4708-b528-1910656d079a
+Time:2026-04-29T12:18:53.524Z</Message>
+</Error>
+2026-04-29 12:18:53,770 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:976b5dd8-4f24-4e72-90af-c980e17fc55e
+Time:2026-04-29T12:18:53.751Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:976b5dd8-4f24-4e72-90af-c980e17fc55e
+Time:2026-04-29T12:18:53.751Z</Message>
+</Error>
+2026-04-29 12:18:53,771 | INFO     | batch.ingest | Ingestion complete - 4 datasets ready
+2026-04-29 12:18:53,772 | INFO     | pipeline_runner | Ingestion complete: 4 datasets uploaded
+2026-04-29 12:18:53,772 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:18:53,773 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-29 12:18:53,773 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:18:54,068 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-29 12:18:56,684 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:18:56,684 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-29 12:18:58,389 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-29 12:18:58,476 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-29 12:18:58,584 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-29 12:19:02,220 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-29 12:19:02,221 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-29 12:19:03,788 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-29 12:19:03,788 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-29 12:19:03,944 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-29 12:19:03,945 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-29 12:19:05,657 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-29 12:19:05,660 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-29 12:19:06,457 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-29 12:19:06,990 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-29 12:19:08,811 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-29 12:19:08,825 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:19:08,826 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-29 12:19:12,631 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-29 12:19:13,346 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-29 12:19:13,906 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-29 12:19:13,913 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:19:13,914 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-29 12:19:14,117 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-29 12:19:14,313 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-29 12:19:14,526 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-29 12:19:14,532 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:19:14,543 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-29 12:19:14,604 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-29 12:19:14,647 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-29 12:19:14,648 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-29 12:19:14,649 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:19:15,080 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-29 12:19:15,081 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:19:15,081 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-29 12:19:15,082 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:19:15,086 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-29 12:19:15,184 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:19:15,195 | INFO     | batch.rail_processor | Loading rail network CSV: /app/data/raw/rail_network.csv
+2026-04-29 12:19:15,292 | INFO     | batch.rail_processor | Loading rail traffic CSV: /app/data/raw/rail_traffic.csv
+2026-04-29 12:19:15,450 | ERROR    | batch.rail_processor | Rail pipeline failed: UTF-8-BOM
+Traceback (most recent call last):
+  File "/app/batch/rail_processor.py", line 224, in run_rail_pipeline
+    traffic = clean_traffic(load_rail_traffic(spark)).cache()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/rail_processor.py", line 76, in load_rail_traffic
+    .csv(path)
+     ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/readwriter.py", line 740, in csv
+    return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.IllegalArgumentException: UTF-8-BOM
+2026-04-29 12:19:15,462 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:19:15,674 | ERROR    | pipeline_runner | Pipeline failed: UTF-8-BOM
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 132, in main
+    run_rail_batch()
+  File "/app/pipeline_runner.py", line 62, in run_rail_batch
+    run_rail_pipeline()
+  File "/app/batch/rail_processor.py", line 224, in run_rail_pipeline
+    traffic = clean_traffic(load_rail_traffic(spark)).cache()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/batch/rail_processor.py", line 76, in load_rail_traffic
+    .csv(path)
+     ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/readwriter.py", line 740, in csv
+    return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.IllegalArgumentException: UTF-8-BOM
+2026-04-29 12:21:41,145 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:21:41,146 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:21:41,147 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:21:41,147 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:21:41,148 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:21:41,162 | INFO     | batch.ingest | GTFS zip found: /app/data/raw/GTFS_Realtime.zip
+2026-04-29 12:21:41,166 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-29 12:21:41,549 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:e38e7dbe-5a20-45ca-9a4b-08768ae971fc
+Time:2026-04-29T12:21:41.542Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:e38e7dbe-5a20-45ca-9a4b-08768ae971fc
+Time:2026-04-29T12:21:41.542Z</Message>
+</Error>
+2026-04-29 12:21:41,593 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:0fce566b-29d5-45ba-b077-34e24c925504
+Time:2026-04-29T12:21:41.588Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:0fce566b-29d5-45ba-b077-34e24c925504
+Time:2026-04-29T12:21:41.588Z</Message>
+</Error>
+2026-04-29 12:21:41,643 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b5eca74f-f578-4e24-9f3b-34a1204a4e5e
+Time:2026-04-29T12:21:41.638Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:b5eca74f-f578-4e24-9f3b-34a1204a4e5e
+Time:2026-04-29T12:21:41.638Z</Message>
+</Error>
+2026-04-29 12:21:41,944 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a0f03230-da0b-4c9e-84fa-45e8fd2e0b3c
+Time:2026-04-29T12:21:41.920Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a0f03230-da0b-4c9e-84fa-45e8fd2e0b3c
+Time:2026-04-29T12:21:41.920Z</Message>
+</Error>
+2026-04-29 12:21:41,945 | INFO     | batch.ingest | Ingestion complete - 4 datasets ready
+2026-04-29 12:21:41,945 | INFO     | pipeline_runner | Ingestion complete: 4 datasets uploaded
+2026-04-29 12:21:41,945 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:21:41,946 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-29 12:21:41,946 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:21:42,239 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-29 12:21:45,136 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:21:45,137 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-29 12:21:46,697 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-29 12:21:46,851 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-29 12:21:46,963 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-29 12:21:50,790 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-29 12:21:50,791 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-29 12:21:52,469 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-29 12:21:52,470 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-29 12:21:52,624 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-29 12:21:52,625 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-29 12:21:54,205 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-29 12:21:54,206 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-29 12:21:54,967 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-29 12:21:55,438 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-29 12:21:56,239 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-29 12:21:56,250 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:21:56,251 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-29 12:21:59,769 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-29 12:22:00,314 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-29 12:22:00,695 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-29 12:22:00,701 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:00,702 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-29 12:22:00,896 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-29 12:22:01,109 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-29 12:22:01,306 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-29 12:22:01,316 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:01,326 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-29 12:22:01,384 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-29 12:22:01,420 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-29 12:22:01,420 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-29 12:22:01,421 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:22:02,000 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-29 12:22:02,002 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:22:02,003 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-29 12:22:02,004 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:22:02,016 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-29 12:22:02,120 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:22:02,129 | INFO     | batch.rail_processor | Loading rail network CSV: /app/data/raw/rail_network.csv
+2026-04-29 12:22:02,489 | INFO     | batch.rail_processor | Loading rail traffic CSV: /app/data/raw/rail_traffic.csv
+2026-04-29 12:22:03,159 | INFO     | batch.rail_processor | Network segments: 479 | Traffic records: 132
+2026-04-29 12:22:03,160 | INFO     | batch.rail_processor | Writing to MongoDB: rail_network
+2026-04-29 12:22:03,278 | INFO     | batch.rail_processor | Writing to MongoDB: rail_traffic
+2026-04-29 12:22:03,480 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/network
+2026-04-29 12:22:03,486 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:03,577 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/traffic
+2026-04-29 12:22:03,583 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:03,584 | INFO     | batch.rail_processor | Running B1: passenger traffic trend with YoY change
+2026-04-29 12:22:03,895 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_trend
+2026-04-29 12:22:04,333 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_trend
+2026-04-29 12:22:04,340 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:04,341 | INFO     | batch.rail_processor | Running B2: network segment statistics
+2026-04-29 12:22:04,542 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_network_stats
+2026-04-29 12:22:04,799 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/network_stats
+2026-04-29 12:22:04,805 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:04,805 | INFO     | batch.rail_processor | Running B3: traffic breakdown by metric type
+2026-04-29 12:22:05,325 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_pivot
+2026-04-29 12:22:05,792 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_pivot
+2026-04-29 12:22:05,797 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:22:05,798 | INFO     | batch.rail_processor | Rail data batch pipeline completed successfully
+2026-04-29 12:22:05,798 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:22:06,113 | INFO     | pipeline_runner | Rail batch complete
+2026-04-29 12:22:06,114 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:22:06,114 | INFO     | pipeline_runner | STAGE 4: Real-time streaming pipeline (Kafka + Spark)
+2026-04-29 12:22:06,115 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:22:06,158 | INFO     | pipeline_runner | Kafka producer started (thread: kafka-producer)
+2026-04-29 12:22:06,415 | INFO     | streaming.weather_producer | Parsed 1369 station records from /app/data/raw/showdata.json
+2026-04-29 12:22:06,533 | INFO     | streaming.weather_producer | Starting Kafka producer → topic=ireland-weather-stream  servers=kafka:29092
+2026-04-29 12:22:06,537 | INFO     | streaming.weather_producer | Starting stream cycle 1 (1369 records)
+2026-04-29 12:22:11,162 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-Weather-Streaming  master=local[*]
+2026-04-29 12:22:11,258 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:22:11,259 | INFO     | streaming.weather_consumer | Connecting to Kafka: servers=kafka:29092 topic=ireland-weather-stream
+2026-04-29 12:22:11,714 | ERROR    | streaming.weather_consumer | Streaming pipeline error: Distinct aggregations are not supported on streaming DataFrames/Datasets. Consider using approx_count_distinct() instead.;
+Aggregate [window#10314-T120000ms, quadrant#10286], [window#10314-T120000ms AS window#10297-T120000ms, quadrant#10286, count(station_id#10263) AS event_count#10309L, count(distinct station_id#10263) AS unique_stations#10310L, avg(seen_count#10266) AS avg_seen_count#10312]
++- Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0) + 60000000), LongType, TimestampType))) AS window#10314-T120000ms, kafka_key#10257, kafka_ts#10258-T120000ms, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, quadrant#10286]
+   +- Filter isnotnull(kafka_ts#10258-T120000ms)
+      +- EventTimeWatermark kafka_ts#10258: timestamp, 2 minutes
+         +- Project [kafka_key#10257, kafka_ts#10258, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, CASE WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 < -8.0)) THEN NW WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 >= -8.0)) THEN NE WHEN ((latitude#10264 < 53.5) AND (longitude#10265 < -8.0)) THEN SW ELSE SE END AS quadrant#10286]
+            +- Project [kafka_key#10257, kafka_ts#10258, data#10259.station_id AS station_id#10263, data#10259.latitude AS latitude#10264, data#10259.longitude AS longitude#10265, data#10259.seen_count AS seen_count#10266, data#10259.station_count AS station_count#10267, data#10259.source AS source#10268, to_timestamp(data#10259.event_ts, None, TimestampType, Some(Etc/UTC), false) AS event_ts#10269]
+               +- Project [cast(key#10243 as string) AS kafka_key#10257, timestamp#10248 AS kafka_ts#10258, from_json(StructField(station_id,StringType,true), StructField(latitude,DoubleType,true), StructField(longitude,DoubleType,true), StructField(seen_count,IntegerType,true), StructField(generated_utc,StringType,true), StructField(station_count,IntegerType,true), StructField(source,StringType,true), StructField(event_ts,StringType,true), cast(value#10244 as string), Some(Etc/UTC)) AS data#10259]
+                  +- StreamingRelationV2 org.apache.spark.sql.kafka010.KafkaSourceProvider@3d19b537, kafka, org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@1076c7d1, [startingOffsets=latest, kafka.bootstrap.servers=kafka:29092, subscribe=ireland-weather-stream, failOnDataLoss=false], [key#10243, value#10244, topic#10245, partition#10246, offset#10247L, timestamp#10248, timestampType#10249], StreamingRelation DataSource(org.apache.spark.sql.SparkSession@646a35c9,kafka,List(),None,List(),None,Map(kafka.bootstrap.servers -> kafka:29092, subscribe -> ireland-weather-stream, startingOffsets -> latest, failOnDataLoss -> false),None), kafka, [key#10236, value#10237, topic#10238, partition#10239, offset#10240L, timestamp#10241, timestampType#10242]
+Traceback (most recent call last):
+  File "/app/streaming/weather_consumer.py", line 190, in run_streaming_pipeline
+    .start()
+     ^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/streaming/readwriter.py", line 1527, in start
+    return self._sq(self._jwrite.start())
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: Distinct aggregations are not supported on streaming DataFrames/Datasets. Consider using approx_count_distinct() instead.;
+Aggregate [window#10314-T120000ms, quadrant#10286], [window#10314-T120000ms AS window#10297-T120000ms, quadrant#10286, count(station_id#10263) AS event_count#10309L, count(distinct station_id#10263) AS unique_stations#10310L, avg(seen_count#10266) AS avg_seen_count#10312]
++- Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0) + 60000000), LongType, TimestampType))) AS window#10314-T120000ms, kafka_key#10257, kafka_ts#10258-T120000ms, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, quadrant#10286]
+   +- Filter isnotnull(kafka_ts#10258-T120000ms)
+      +- EventTimeWatermark kafka_ts#10258: timestamp, 2 minutes
+         +- Project [kafka_key#10257, kafka_ts#10258, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, CASE WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 < -8.0)) THEN NW WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 >= -8.0)) THEN NE WHEN ((latitude#10264 < 53.5) AND (longitude#10265 < -8.0)) THEN SW ELSE SE END AS quadrant#10286]
+            +- Project [kafka_key#10257, kafka_ts#10258, data#10259.station_id AS station_id#10263, data#10259.latitude AS latitude#10264, data#10259.longitude AS longitude#10265, data#10259.seen_count AS seen_count#10266, data#10259.station_count AS station_count#10267, data#10259.source AS source#10268, to_timestamp(data#10259.event_ts, None, TimestampType, Some(Etc/UTC), false) AS event_ts#10269]
+               +- Project [cast(key#10243 as string) AS kafka_key#10257, timestamp#10248 AS kafka_ts#10258, from_json(StructField(station_id,StringType,true), StructField(latitude,DoubleType,true), StructField(longitude,DoubleType,true), StructField(seen_count,IntegerType,true), StructField(generated_utc,StringType,true), StructField(station_count,IntegerType,true), StructField(source,StringType,true), StructField(event_ts,StringType,true), cast(value#10244 as string), Some(Etc/UTC)) AS data#10259]
+                  +- StreamingRelationV2 org.apache.spark.sql.kafka010.KafkaSourceProvider@3d19b537, kafka, org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@1076c7d1, [startingOffsets=latest, kafka.bootstrap.servers=kafka:29092, subscribe=ireland-weather-stream, failOnDataLoss=false], [key#10243, value#10244, topic#10245, partition#10246, offset#10247L, timestamp#10248, timestampType#10249], StreamingRelation DataSource(org.apache.spark.sql.SparkSession@646a35c9,kafka,List(),None,List(),None,Map(kafka.bootstrap.servers -> kafka:29092, subscribe -> ireland-weather-stream, startingOffsets -> latest, failOnDataLoss -> false),None), kafka, [key#10236, value#10237, topic#10238, partition#10239, offset#10240L, timestamp#10241, timestampType#10242]
+
+2026-04-29 12:22:11,730 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:22:12,243 | ERROR    | pipeline_runner | Pipeline failed: Distinct aggregations are not supported on streaming DataFrames/Datasets. Consider using approx_count_distinct() instead.;
+Aggregate [window#10314-T120000ms, quadrant#10286], [window#10314-T120000ms AS window#10297-T120000ms, quadrant#10286, count(station_id#10263) AS event_count#10309L, count(distinct station_id#10263) AS unique_stations#10310L, avg(seen_count#10266) AS avg_seen_count#10312]
++- Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0) + 60000000), LongType, TimestampType))) AS window#10314-T120000ms, kafka_key#10257, kafka_ts#10258-T120000ms, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, quadrant#10286]
+   +- Filter isnotnull(kafka_ts#10258-T120000ms)
+      +- EventTimeWatermark kafka_ts#10258: timestamp, 2 minutes
+         +- Project [kafka_key#10257, kafka_ts#10258, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, CASE WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 < -8.0)) THEN NW WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 >= -8.0)) THEN NE WHEN ((latitude#10264 < 53.5) AND (longitude#10265 < -8.0)) THEN SW ELSE SE END AS quadrant#10286]
+            +- Project [kafka_key#10257, kafka_ts#10258, data#10259.station_id AS station_id#10263, data#10259.latitude AS latitude#10264, data#10259.longitude AS longitude#10265, data#10259.seen_count AS seen_count#10266, data#10259.station_count AS station_count#10267, data#10259.source AS source#10268, to_timestamp(data#10259.event_ts, None, TimestampType, Some(Etc/UTC), false) AS event_ts#10269]
+               +- Project [cast(key#10243 as string) AS kafka_key#10257, timestamp#10248 AS kafka_ts#10258, from_json(StructField(station_id,StringType,true), StructField(latitude,DoubleType,true), StructField(longitude,DoubleType,true), StructField(seen_count,IntegerType,true), StructField(generated_utc,StringType,true), StructField(station_count,IntegerType,true), StructField(source,StringType,true), StructField(event_ts,StringType,true), cast(value#10244 as string), Some(Etc/UTC)) AS data#10259]
+                  +- StreamingRelationV2 org.apache.spark.sql.kafka010.KafkaSourceProvider@3d19b537, kafka, org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@1076c7d1, [startingOffsets=latest, kafka.bootstrap.servers=kafka:29092, subscribe=ireland-weather-stream, failOnDataLoss=false], [key#10243, value#10244, topic#10245, partition#10246, offset#10247L, timestamp#10248, timestampType#10249], StreamingRelation DataSource(org.apache.spark.sql.SparkSession@646a35c9,kafka,List(),None,List(),None,Map(kafka.bootstrap.servers -> kafka:29092, subscribe -> ireland-weather-stream, startingOffsets -> latest, failOnDataLoss -> false),None), kafka, [key#10236, value#10237, topic#10238, partition#10239, offset#10240L, timestamp#10241, timestampType#10242]
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 136, in main
+    run_streaming(timeout_secs=timeout, producer_limit=limit)
+  File "/app/pipeline_runner.py", line 91, in run_streaming
+    run_streaming_pipeline(timeout_secs=timeout_secs)
+  File "/app/streaming/weather_consumer.py", line 190, in run_streaming_pipeline
+    .start()
+     ^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/streaming/readwriter.py", line 1527, in start
+    return self._sq(self._jwrite.start())
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: Distinct aggregations are not supported on streaming DataFrames/Datasets. Consider using approx_count_distinct() instead.;
+Aggregate [window#10314-T120000ms, quadrant#10286], [window#10314-T120000ms AS window#10297-T120000ms, quadrant#10286, count(station_id#10263) AS event_count#10309L, count(distinct station_id#10263) AS unique_stations#10310L, avg(seen_count#10266) AS avg_seen_count#10312]
++- Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) + 60000000) ELSE ((precisetimestampconversion(kafka_ts#10258-T120000ms, TimestampType, LongType) - 0) % 60000000) END) - 0) + 60000000), LongType, TimestampType))) AS window#10314-T120000ms, kafka_key#10257, kafka_ts#10258-T120000ms, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, quadrant#10286]
+   +- Filter isnotnull(kafka_ts#10258-T120000ms)
+      +- EventTimeWatermark kafka_ts#10258: timestamp, 2 minutes
+         +- Project [kafka_key#10257, kafka_ts#10258, station_id#10263, latitude#10264, longitude#10265, seen_count#10266, station_count#10267, source#10268, event_ts#10269, CASE WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 < -8.0)) THEN NW WHEN ((latitude#10264 >= 53.5) AND (longitude#10265 >= -8.0)) THEN NE WHEN ((latitude#10264 < 53.5) AND (longitude#10265 < -8.0)) THEN SW ELSE SE END AS quadrant#10286]
+            +- Project [kafka_key#10257, kafka_ts#10258, data#10259.station_id AS station_id#10263, data#10259.latitude AS latitude#10264, data#10259.longitude AS longitude#10265, data#10259.seen_count AS seen_count#10266, data#10259.station_count AS station_count#10267, data#10259.source AS source#10268, to_timestamp(data#10259.event_ts, None, TimestampType, Some(Etc/UTC), false) AS event_ts#10269]
+               +- Project [cast(key#10243 as string) AS kafka_key#10257, timestamp#10248 AS kafka_ts#10258, from_json(StructField(station_id,StringType,true), StructField(latitude,DoubleType,true), StructField(longitude,DoubleType,true), StructField(seen_count,IntegerType,true), StructField(generated_utc,StringType,true), StructField(station_count,IntegerType,true), StructField(source,StringType,true), StructField(event_ts,StringType,true), cast(value#10244 as string), Some(Etc/UTC)) AS data#10259]
+                  +- StreamingRelationV2 org.apache.spark.sql.kafka010.KafkaSourceProvider@3d19b537, kafka, org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@1076c7d1, [startingOffsets=latest, kafka.bootstrap.servers=kafka:29092, subscribe=ireland-weather-stream, failOnDataLoss=false], [key#10243, value#10244, topic#10245, partition#10246, offset#10247L, timestamp#10248, timestampType#10249], StreamingRelation DataSource(org.apache.spark.sql.SparkSession@646a35c9,kafka,List(),None,List(),None,Map(kafka.bootstrap.servers -> kafka:29092, subscribe -> ireland-weather-stream, startingOffsets -> latest, failOnDataLoss -> false),None), kafka, [key#10236, value#10237, topic#10238, partition#10239, offset#10240L, timestamp#10241, timestampType#10242]
+
+2026-04-29 12:22:12,275 | ERROR    | streaming.weather_producer | Producer error: RecordAccumulator is closed
+Traceback (most recent call last):
+  File "/app/streaming/weather_producer.py", line 155, in run_producer
+    future = producer.send(
+             ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/kafka/producer/kafka.py", line 600, in send
+    result = self._accumulator.append(tp, timestamp_ms,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/kafka/producer/record_accumulator.py", line 221, in append
+    assert not self._closed, 'RecordAccumulator is closed'
+           ^^^^^^^^^^^^^^^^
+AssertionError: RecordAccumulator is closed
+2026-04-29 12:22:12,278 | INFO     | streaming.weather_producer | Producer closed – total messages sent: 57
+2026-04-29 12:22:12,279 | ERROR    | pipeline_runner | Producer thread error: RecordAccumulator is closed
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 77, in _producer_thread
+    run_producer(replay_delay_s=0.1, max_messages=producer_limit)
+  File "/app/streaming/weather_producer.py", line 155, in run_producer
+    future = producer.send(
+             ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/kafka/producer/kafka.py", line 600, in send
+    result = self._accumulator.append(tp, timestamp_ms,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/kafka/producer/record_accumulator.py", line 221, in append
+    assert not self._closed, 'RecordAccumulator is closed'
+           ^^^^^^^^^^^^^^^^
+AssertionError: RecordAccumulator is closed
+2026-04-29 12:26:15,113 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-29 12:26:15,114 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-29 12:26:15,114 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:15,115 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-29 12:26:15,115 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:15,129 | INFO     | batch.ingest | GTFS zip found: /app/data/raw/GTFS_Realtime.zip
+2026-04-29 12:26:15,135 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-29 12:26:15,530 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:bf127d80-1418-4fc9-91e2-fe973bcbffe4
+Time:2026-04-29T12:26:15.523Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:bf127d80-1418-4fc9-91e2-fe973bcbffe4
+Time:2026-04-29T12:26:15.523Z</Message>
+</Error>
+2026-04-29 12:26:15,570 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:199eb77c-98a1-4383-9126-96a9c0ed2a39
+Time:2026-04-29T12:26:15.566Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:199eb77c-98a1-4383-9126-96a9c0ed2a39
+Time:2026-04-29T12:26:15.566Z</Message>
+</Error>
+2026-04-29 12:26:15,604 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:72a29261-551a-4ed7-9faa-6149b811af76
+Time:2026-04-29T12:26:15.602Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:72a29261-551a-4ed7-9faa-6149b811af76
+Time:2026-04-29T12:26:15.602Z</Message>
+</Error>
+2026-04-29 12:26:15,876 | WARNING  | batch.ingest | Azure upload skipped (Azurite unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a6b21ff1-6a47-4c32-9791-cd5e1ff8dde2
+Time:2026-04-29T12:26:15.857Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:a6b21ff1-6a47-4c32-9791-cd5e1ff8dde2
+Time:2026-04-29T12:26:15.857Z</Message>
+</Error>
+2026-04-29 12:26:15,877 | INFO     | batch.ingest | Ingestion complete - 4 datasets ready
+2026-04-29 12:26:15,877 | INFO     | pipeline_runner | Ingestion complete: 4 datasets uploaded
+2026-04-29 12:26:15,878 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:15,878 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-29 12:26:15,879 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:16,156 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-29 12:26:18,883 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:26:18,884 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-29 12:26:20,248 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-29 12:26:20,341 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-29 12:26:20,426 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-29 12:26:23,978 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-29 12:26:23,979 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-29 12:26:25,581 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-29 12:26:25,582 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-29 12:26:25,723 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-29 12:26:25,724 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-29 12:26:27,453 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-29 12:26:27,454 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-29 12:26:28,208 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-29 12:26:28,627 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-29 12:26:29,421 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-29 12:26:29,433 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:29,435 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-29 12:26:33,040 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-29 12:26:33,582 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-29 12:26:33,953 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-29 12:26:33,961 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:33,962 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-29 12:26:34,199 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-29 12:26:34,454 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-29 12:26:34,669 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-29 12:26:34,676 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:34,684 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-29 12:26:34,737 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-29 12:26:34,776 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-29 12:26:34,777 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-29 12:26:34,777 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:26:35,276 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-29 12:26:35,278 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:35,279 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-29 12:26:35,280 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:35,286 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-29 12:26:35,404 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:26:35,413 | INFO     | batch.rail_processor | Loading rail network CSV: /app/data/raw/rail_network.csv
+2026-04-29 12:26:35,811 | INFO     | batch.rail_processor | Loading rail traffic CSV: /app/data/raw/rail_traffic.csv
+2026-04-29 12:26:36,548 | INFO     | batch.rail_processor | Network segments: 479 | Traffic records: 132
+2026-04-29 12:26:36,548 | INFO     | batch.rail_processor | Writing to MongoDB: rail_network
+2026-04-29 12:26:36,643 | INFO     | batch.rail_processor | Writing to MongoDB: rail_traffic
+2026-04-29 12:26:36,831 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/network
+2026-04-29 12:26:36,837 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:36,932 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/traffic
+2026-04-29 12:26:36,937 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:36,938 | INFO     | batch.rail_processor | Running B1: passenger traffic trend with YoY change
+2026-04-29 12:26:37,257 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_trend
+2026-04-29 12:26:37,666 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_trend
+2026-04-29 12:26:37,671 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:37,672 | INFO     | batch.rail_processor | Running B2: network segment statistics
+2026-04-29 12:26:37,859 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_network_stats
+2026-04-29 12:26:38,129 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/network_stats
+2026-04-29 12:26:38,135 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:38,136 | INFO     | batch.rail_processor | Running B3: traffic breakdown by metric type
+2026-04-29 12:26:38,632 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_pivot
+2026-04-29 12:26:39,111 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_pivot
+2026-04-29 12:26:39,118 | WARNING  | batch.rail_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-29 12:26:39,118 | INFO     | batch.rail_processor | Rail data batch pipeline completed successfully
+2026-04-29 12:26:39,119 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:26:39,395 | INFO     | pipeline_runner | Rail batch complete
+2026-04-29 12:26:39,397 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:39,398 | INFO     | pipeline_runner | STAGE 4: Real-time streaming pipeline (Kafka + Spark)
+2026-04-29 12:26:39,400 | INFO     | pipeline_runner | ============================================================
+2026-04-29 12:26:39,447 | INFO     | pipeline_runner | Kafka producer started (thread: kafka-producer)
+2026-04-29 12:26:39,739 | INFO     | streaming.weather_producer | Parsed 1369 station records from /app/data/raw/showdata.json
+2026-04-29 12:26:39,854 | INFO     | streaming.weather_producer | Starting Kafka producer → topic=ireland-weather-stream  servers=kafka:29092
+2026-04-29 12:26:39,856 | INFO     | streaming.weather_producer | Starting stream cycle 1 (1369 records)
+2026-04-29 12:26:44,459 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-Weather-Streaming  master=local[*]
+2026-04-29 12:26:44,553 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-29 12:26:44,554 | INFO     | streaming.weather_consumer | Connecting to Kafka: servers=kafka:29092 topic=ireland-weather-stream
+2026-04-29 12:26:45,174 | INFO     | streaming.weather_consumer | Streaming pipeline started – 4 active queries
+2026-04-29 12:26:45,175 | INFO     | streaming.weather_consumer | Running for 60 seconds then stopping
+2026-04-29 12:26:49,814 | INFO     | streaming.weather_producer | Sent 100 messages to ireland-weather-stream
+2026-04-29 12:26:50,529 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:weather_stream
+2026-04-29 12:26:59,869 | INFO     | streaming.weather_producer | Sent 200 messages to ireland-weather-stream
+2026-04-29 12:27:00,132 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:weather_stream
+2026-04-29 12:27:00,598 | INFO     | streaming.weather_consumer | Writing streaming batch 1 → /tmp/streaming/weather/stream/raw/batch_00000001
+2026-04-29 12:27:00,840 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:analysis_weather_windows
+2026-04-29 12:27:09,929 | INFO     | streaming.weather_producer | Sent 300 messages to ireland-weather-stream
+2026-04-29 12:27:10,084 | INFO     | streaming.weather_consumer | Writing micro-batch 3 to MongoDB:weather_stream
+2026-04-29 12:27:19,985 | INFO     | streaming.weather_producer | Sent 400 messages to ireland-weather-stream
+2026-04-29 12:27:20,085 | INFO     | streaming.weather_consumer | Writing micro-batch 4 to MongoDB:weather_stream
+2026-04-29 12:27:30,045 | INFO     | streaming.weather_producer | Sent 500 messages to ireland-weather-stream
+2026-04-29 12:27:30,047 | INFO     | streaming.weather_producer | Reached max_messages=500 – stopping
+2026-04-29 12:27:30,052 | INFO     | streaming.weather_producer | Producer closed – total messages sent: 500
+2026-04-29 12:27:30,144 | INFO     | streaming.weather_consumer | Writing micro-batch 5 to MongoDB:weather_stream
+2026-04-29 12:27:30,837 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:analysis_weather_windows
+2026-04-29 12:27:40,103 | INFO     | streaming.weather_consumer | Writing micro-batch 6 to MongoDB:weather_stream
+2026-04-29 12:27:45,175 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-29 12:27:45,616 | INFO     | pipeline_runner | Streaming pipeline finished
+2026-04-29 12:27:45,618 | INFO     | pipeline_runner | Pipeline completed successfully in 90.5 seconds

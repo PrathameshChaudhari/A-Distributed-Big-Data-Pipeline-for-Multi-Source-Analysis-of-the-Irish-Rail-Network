@@ -1,0 +1,731 @@
+2026-04-30 14:58:48,740 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-30 14:58:48,743 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-30 14:58:48,748 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:58:48,751 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-30 14:58:48,756 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:58:49,803 | ERROR    | batch.ingest | Could not connect to Azure Blob: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:f102f460-dd46-4931-9870-0ef1c06ee85d
+Time:2026-04-30T14:58:49.792Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:f102f460-dd46-4931-9870-0ef1c06ee85d
+Time:2026-04-30T14:58:49.792Z</Message>
+</Error>
+2026-04-30 14:58:49,804 | WARNING  | batch.ingest | Pipeline will continue with local files only
+2026-04-30 14:58:49,814 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-30 14:58:49,816 | INFO     | pipeline_runner | Ingestion complete: 1 datasets uploaded
+2026-04-30 14:58:49,817 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:58:49,818 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-30 14:58:49,818 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:58:50,613 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-30 14:58:55,397 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 14:58:55,440 | WARNING  | batch.gtfs_processor | Blob download failed for stops.txt, falling back to local extracted dir: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:543425ed-7902-49ec-8b54-7fa9bef6cccf
+Time:2026-04-30T14:58:55.428Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:543425ed-7902-49ec-8b54-7fa9bef6cccf
+Time:2026-04-30T14:58:55.428Z</Message>
+</Error>
+2026-04-30 14:58:55,442 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-30 14:58:58,106 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-30 14:58:58,331 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-30 14:58:58,578 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-30 14:59:04,109 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-30 14:59:04,114 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-30 14:59:06,497 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-30 14:59:06,498 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-30 14:59:06,713 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-30 14:59:06,714 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-30 14:59:08,933 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-30 14:59:08,936 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-30 14:59:10,102 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-30 14:59:10,962 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-30 14:59:12,769 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-30 14:59:12,811 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 14:59:12,821 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-30 14:59:18,080 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-30 14:59:18,880 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-30 14:59:19,464 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-30 14:59:19,475 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 14:59:19,476 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-30 14:59:19,748 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-30 14:59:20,077 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-30 14:59:20,348 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-30 14:59:20,358 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 14:59:20,368 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-30 14:59:20,429 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-30 14:59:20,480 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-30 14:59:20,482 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-30 14:59:20,483 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 14:59:20,768 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-30 14:59:20,769 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:59:20,770 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-30 14:59:20,771 | INFO     | pipeline_runner | ============================================================
+2026-04-30 14:59:20,779 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-30 14:59:20,949 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 14:59:20,959 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1a352e67-11a9-42bf-9dd9-b69d352341d8
+Time:2026-04-30T14:59:20.957Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1a352e67-11a9-42bf-9dd9-b69d352341d8
+Time:2026-04-30T14:59:20.957Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 132, in main
+    run_rail_batch()
+  File "/app/pipeline_runner.py", line 62, in run_rail_batch
+    run_rail_pipeline()
+  File "/app/batch/rail_processor.py", line 235, in run_rail_pipeline
+    ensure_containers()
+  File "/app/utils/azure_utils.py", line 42, in ensure_containers
+    svc.create_container(cname)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_service_client.py", line 574, in create_container
+    container.create_container(
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_container_client.py", line 335, in create_container
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1a352e67-11a9-42bf-9dd9-b69d352341d8
+Time:2026-04-30T14:59:20.957Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:1a352e67-11a9-42bf-9dd9-b69d352341d8
+Time:2026-04-30T14:59:20.957Z</Message>
+</Error>
+2026-04-30 15:32:01,301 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-30 15:32:01,308 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-30 15:32:01,314 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:01,323 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-30 15:32:01,331 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:01,858 | ERROR    | batch.ingest | Could not connect to Azure Blob: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:14411a5f-19b8-4c42-b830-ea95727cdd2e
+Time:2026-04-30T15:32:01.852Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:14411a5f-19b8-4c42-b830-ea95727cdd2e
+Time:2026-04-30T15:32:01.852Z</Message>
+</Error>
+2026-04-30 15:32:01,859 | WARNING  | batch.ingest | Pipeline will continue with local files only
+2026-04-30 15:32:01,892 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-30 15:32:01,893 | INFO     | pipeline_runner | Ingestion complete: 1 datasets uploaded
+2026-04-30 15:32:01,894 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:01,896 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-30 15:32:01,898 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:02,340 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-30 15:32:06,269 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 15:32:06,290 | WARNING  | batch.gtfs_processor | Blob download failed for stops.txt, falling back to local extracted dir: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:109d3060-8b59-4b81-8291-e0ae4a07cb55
+Time:2026-04-30T15:32:06.283Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:109d3060-8b59-4b81-8291-e0ae4a07cb55
+Time:2026-04-30T15:32:06.283Z</Message>
+</Error>
+2026-04-30 15:32:06,291 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-30 15:32:08,330 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-30 15:32:08,511 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-30 15:32:09,873 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-30 15:32:15,126 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-30 15:32:15,127 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-30 15:32:17,316 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-30 15:32:17,317 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-30 15:32:17,532 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-30 15:32:17,535 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-30 15:32:19,821 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-30 15:32:19,823 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-30 15:32:20,935 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-30 15:32:21,677 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-30 15:32:22,926 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-30 15:32:22,940 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:32:22,941 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-30 15:32:27,452 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-30 15:32:28,273 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-30 15:32:28,763 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-30 15:32:28,775 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:32:28,776 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-30 15:32:29,032 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-30 15:32:29,336 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-30 15:32:29,586 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-30 15:32:29,634 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:32:29,674 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-30 15:32:29,765 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-30 15:32:29,859 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-30 15:32:29,860 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-30 15:32:29,862 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 15:32:30,335 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-30 15:32:30,337 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:30,340 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-30 15:32:30,342 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:32:30,355 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-30 15:32:30,525 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 15:32:30,535 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:058d2e81-2787-48dc-bafe-0b1942c59c6a
+Time:2026-04-30T15:32:30.533Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:058d2e81-2787-48dc-bafe-0b1942c59c6a
+Time:2026-04-30T15:32:30.533Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 132, in main
+    run_rail_batch()
+  File "/app/pipeline_runner.py", line 62, in run_rail_batch
+    run_rail_pipeline()
+  File "/app/batch/rail_processor.py", line 235, in run_rail_pipeline
+    ensure_containers()
+  File "/app/utils/azure_utils.py", line 42, in ensure_containers
+    svc.create_container(cname)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_service_client.py", line 574, in create_container
+    container.create_container(
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_container_client.py", line 335, in create_container
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:058d2e81-2787-48dc-bafe-0b1942c59c6a
+Time:2026-04-30T15:32:30.533Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:058d2e81-2787-48dc-bafe-0b1942c59c6a
+Time:2026-04-30T15:32:30.533Z</Message>
+</Error>
+2026-04-30 15:37:16,835 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-30 15:37:16,836 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-30 15:37:16,838 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:16,839 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-30 15:37:16,840 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:17,360 | ERROR    | batch.ingest | Could not connect to Azure Blob: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:ce627b34-f407-4065-bedc-ab207b72c55d
+Time:2026-04-30T15:37:17.354Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:ce627b34-f407-4065-bedc-ab207b72c55d
+Time:2026-04-30T15:37:17.354Z</Message>
+</Error>
+2026-04-30 15:37:17,371 | WARNING  | batch.ingest | Pipeline will continue with local files only
+2026-04-30 15:37:17,478 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-30 15:37:17,481 | INFO     | pipeline_runner | Ingestion complete: 1 datasets uploaded
+2026-04-30 15:37:17,482 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:17,492 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-30 15:37:17,494 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:18,032 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-30 15:37:21,195 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 15:37:21,251 | WARNING  | batch.gtfs_processor | Blob download failed for stops.txt, falling back to local extracted dir: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:dec1ba1b-ec83-4b82-a658-3272f069d9cc
+Time:2026-04-30T15:37:21.243Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:dec1ba1b-ec83-4b82-a658-3272f069d9cc
+Time:2026-04-30T15:37:21.243Z</Message>
+</Error>
+2026-04-30 15:37:21,257 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stops.txt
+2026-04-30 15:37:24,479 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/routes.txt
+2026-04-30 15:37:25,156 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/trips.txt
+2026-04-30 15:37:26,351 | INFO     | batch.gtfs_processor | Loading GTFS file: /app/data/raw/gtfs_extracted/stop_times.txt
+2026-04-30 15:37:32,767 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-30 15:37:32,769 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-30 15:37:35,304 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-30 15:37:35,305 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-30 15:37:35,580 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-30 15:37:35,582 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-30 15:37:38,071 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-30 15:37:38,073 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-30 15:37:39,298 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-30 15:37:40,141 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-30 15:37:41,465 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-30 15:37:41,478 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:37:41,483 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-30 15:37:47,415 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-30 15:37:48,285 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-30 15:37:48,910 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-30 15:37:48,920 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:37:48,921 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-30 15:37:49,218 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-30 15:37:48,785 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-30 15:37:49,149 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-30 15:37:49,163 | WARNING  | batch.gtfs_processor | Azure upload skipped (unavailable): Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including
+2026-04-30 15:37:49,177 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-30 15:37:49,254 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-30 15:37:49,301 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-30 15:37:49,303 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-30 15:37:49,303 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 15:37:49,766 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-30 15:37:49,767 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:49,768 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-30 15:37:49,769 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:37:49,775 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-30 15:37:49,971 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 15:37:49,983 | ERROR    | pipeline_runner | Pipeline failed: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:d56c0ce1-c438-4b58-8aa9-09531477b741
+Time:2026-04-30T15:37:49.980Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:d56c0ce1-c438-4b58-8aa9-09531477b741
+Time:2026-04-30T15:37:49.980Z</Message>
+</Error>
+Traceback (most recent call last):
+  File "/app/pipeline_runner.py", line 132, in main
+    run_rail_batch()
+  File "/app/pipeline_runner.py", line 62, in run_rail_batch
+    run_rail_pipeline()
+  File "/app/batch/rail_processor.py", line 235, in run_rail_pipeline
+    ensure_containers()
+  File "/app/utils/azure_utils.py", line 42, in ensure_containers
+    svc.create_container(cname)
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_blob_service_client.py", line 574, in create_container
+    container.create_container(
+  File "/usr/local/lib/python3.11/site-packages/azure/core/tracing/decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_container_client.py", line 335, in create_container
+    process_storage_error(error)
+  File "/usr/local/lib/python3.11/site-packages/azure/storage/blob/_shared/response_handlers.py", line 182, in process_storage_error
+    exec("raise error from None")   # pylint: disable=exec-used # nosec
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+azure.core.exceptions.HttpResponseError: Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:d56c0ce1-c438-4b58-8aa9-09531477b741
+Time:2026-04-30T15:37:49.980Z
+ErrorCode:AuthorizationFailure
+Content: <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Error>
+  <Code>AuthorizationFailure</Code>
+  <Message>Server failed to authenticate the request. Make sure the value of the Authorization header is formed correctly including the signature.
+RequestId:d56c0ce1-c438-4b58-8aa9-09531477b741
+Time:2026-04-30T15:37:49.980Z</Message>
+</Error>
+2026-04-30 15:59:45,729 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-30 15:59:45,730 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-30 15:59:45,731 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:59:45,731 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-30 15:59:45,732 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:59:46,071 | INFO     | utils.azure_utils | Created Azure container: raw-data
+2026-04-30 15:59:46,080 | INFO     | utils.azure_utils | Created Azure container: processed-data
+2026-04-30 15:59:46,081 | INFO     | batch.ingest | Azure Blob containers verified/created
+2026-04-30 15:59:46,084 | INFO     | batch.ingest | Uploading GTFS zip to Azure Blob...
+2026-04-30 15:59:48,629 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/GTFS_Realtime.zip (84541.0 KB)
+2026-04-30 15:59:48,635 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-30 15:59:48,692 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/stops.txt (613.3 KB)
+2026-04-30 15:59:48,732 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/routes.txt (24.0 KB)
+2026-04-30 15:59:49,060 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/trips.txt (10374.5 KB)
+2026-04-30 15:59:56,472 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/stop_times.txt (230087.2 KB)
+2026-04-30 15:59:56,503 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/csv/rail_network.csv (19.2 KB)
+2026-04-30 15:59:56,538 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/csv/rail_traffic.csv (13.6 KB)
+2026-04-30 15:59:56,964 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/json/showdata.json (16168.0 KB)
+2026-04-30 15:59:56,991 | INFO     | utils.azure_utils | Container raw-data contains 8 blobs
+2026-04-30 15:59:56,996 | INFO     | batch.ingest | == Azure Blob raw-data container now contains 8 blobs ==
+2026-04-30 15:59:56,996 | INFO     | batch.ingest |     blob: csv/rail_network.csv
+2026-04-30 15:59:56,997 | INFO     | batch.ingest |     blob: csv/rail_traffic.csv
+2026-04-30 15:59:56,998 | INFO     | batch.ingest |     blob: gtfs/GTFS_Realtime.zip
+2026-04-30 15:59:56,998 | INFO     | batch.ingest |     blob: gtfs/extracted/routes.txt
+2026-04-30 15:59:56,999 | INFO     | batch.ingest |     blob: gtfs/extracted/stop_times.txt
+2026-04-30 15:59:56,999 | INFO     | batch.ingest |     blob: gtfs/extracted/stops.txt
+2026-04-30 15:59:57,000 | INFO     | batch.ingest |     blob: gtfs/extracted/trips.txt
+2026-04-30 15:59:57,001 | INFO     | batch.ingest |     blob: json/showdata.json
+2026-04-30 15:59:57,001 | INFO     | batch.ingest | Ingestion complete - 4 datasets uploaded to Azure Blob
+2026-04-30 15:59:57,002 | INFO     | pipeline_runner | Ingestion complete: 8 datasets uploaded
+2026-04-30 15:59:57,002 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:59:57,003 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-30 15:59:57,003 | INFO     | pipeline_runner | ============================================================
+2026-04-30 15:59:57,281 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-30 16:00:00,015 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:00:00,028 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/stops.txt → /tmp/spark_input/gtfs/stops.txt
+2026-04-30 16:00:00,029 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded stops.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:00:00,035 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/routes.txt → /tmp/spark_input/gtfs/routes.txt
+2026-04-30 16:00:00,039 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded routes.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:00:00,091 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/trips.txt → /tmp/spark_input/gtfs/trips.txt
+2026-04-30 16:00:00,092 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded trips.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:00:02,776 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/stop_times.txt → /tmp/spark_input/gtfs/stop_times.txt
+2026-04-30 16:00:02,777 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded stop_times.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:00:02,778 | INFO     | batch.gtfs_processor | All GTFS files downloaded from Azure Blob to /tmp/spark_input/gtfs - Spark will read from here
+2026-04-30 16:00:02,779 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/stops.txt
+2026-04-30 16:00:03,968 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/routes.txt
+2026-04-30 16:00:04,001 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/trips.txt
+2026-04-30 16:00:04,032 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/stop_times.txt
+2026-04-30 16:00:07,270 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-30 16:00:07,271 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-30 16:00:08,765 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-30 16:00:08,766 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-30 16:00:08,905 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-30 16:00:08,906 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-30 16:00:10,503 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-30 16:00:10,503 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-30 16:00:11,319 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-30 16:00:11,903 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-30 16:00:12,956 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-30 16:00:12,972 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/.part-00000-c4b6c6cc-95fa-46eb-9373-fadb3d094c64-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:12,985 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:12,998 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/part-00000-c4b6c6cc-95fa-46eb-9373-fadb3d094c64-c000.snappy.parquet (1.0 KB)
+2026-04-30 16:00:13,004 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/_SUCCESS (0.0 KB)
+2026-04-30 16:00:13,005 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/route_type_distribution → 4 blobs in processed-data
+2026-04-30 16:00:13,005 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/route_type_distribution
+2026-04-30 16:00:13,006 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-30 16:00:16,297 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-30 16:00:16,819 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-30 16:00:17,193 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-30 16:00:17,213 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/part-00000-b3e14318-088e-44c2-987e-29cc8efbc67d-c000.snappy.parquet (5.4 KB)
+2026-04-30 16:00:17,227 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/.part-00000-b3e14318-088e-44c2-987e-29cc8efbc67d-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:00:17,240 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:17,250 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/_SUCCESS (0.0 KB)
+2026-04-30 16:00:17,251 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/busiest_stops → 4 blobs in processed-data
+2026-04-30 16:00:17,251 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/busiest_stops
+2026-04-30 16:00:17,252 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-30 16:00:17,434 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-30 16:00:17,634 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-30 16:00:17,839 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-30 16:00:17,855 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/.part-00000-48db939d-37f5-4345-8aa1-afdc7d74d482-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:17,866 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/part-00000-48db939d-37f5-4345-8aa1-afdc7d74d482-c000.snappy.parquet (1.6 KB)
+2026-04-30 16:00:17,879 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:17,889 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/_SUCCESS (0.0 KB)
+2026-04-30 16:00:17,890 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/service_coverage → 4 blobs in processed-data
+2026-04-30 16:00:17,890 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/service_coverage
+2026-04-30 16:00:17,897 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-30 16:00:17,955 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-30 16:00:18,000 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-30 16:00:18,000 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-30 16:00:18,001 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:00:18,432 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-30 16:00:18,433 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:00:18,434 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-30 16:00:18,435 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:00:18,442 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-30 16:00:18,572 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:00:18,584 | INFO     | batch.rail_processor | Loading rail network CSV: /app/data/raw/rail_network.csv
+2026-04-30 16:00:18,957 | INFO     | batch.rail_processor | Loading rail traffic CSV: /app/data/raw/rail_traffic.csv
+2026-04-30 16:00:19,339 | INFO     | batch.rail_processor | Network segments: 479 | Traffic records: 132
+2026-04-30 16:00:19,340 | INFO     | batch.rail_processor | Writing to MongoDB: rail_network
+2026-04-30 16:00:19,426 | INFO     | batch.rail_processor | Writing to MongoDB: rail_traffic
+2026-04-30 16:00:19,619 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/network
+2026-04-30 16:00:19,630 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/part-00000-70de2224-b8af-479e-b907-6d9df3cc1673-c000.snappy.parquet (15.5 KB)
+2026-04-30 16:00:19,640 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:19,651 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/.part-00000-70de2224-b8af-479e-b907-6d9df3cc1673-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:00:19,657 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/_SUCCESS (0.0 KB)
+2026-04-30 16:00:19,657 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/cleaned/network → 4 blobs in processed-data
+2026-04-30 16:00:19,658 | INFO     | batch.rail_processor | Azure upload complete: rail/cleaned/network
+2026-04-30 16:00:19,755 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/traffic
+2026-04-30 16:00:19,767 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/.part-00000-17a951d2-d8bc-4355-9f5b-cd537ee9f89a-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:19,780 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:19,786 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/_SUCCESS (0.0 KB)
+2026-04-30 16:00:19,798 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/part-00000-17a951d2-d8bc-4355-9f5b-cd537ee9f89a-c000.snappy.parquet (4.6 KB)
+2026-04-30 16:00:19,799 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/cleaned/traffic → 4 blobs in processed-data
+2026-04-30 16:00:19,799 | INFO     | batch.rail_processor | Azure upload complete: rail/cleaned/traffic
+2026-04-30 16:00:19,800 | INFO     | batch.rail_processor | Running B1: passenger traffic trend with YoY change
+2026-04-30 16:00:20,103 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_trend
+2026-04-30 16:00:20,475 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_trend
+2026-04-30 16:00:20,486 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:20,496 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/part-00000-2084b1e8-5af9-49f1-8304-414b305304da-c000.snappy.parquet (2.5 KB)
+2026-04-30 16:00:20,506 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/.part-00000-2084b1e8-5af9-49f1-8304-414b305304da-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:20,512 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/_SUCCESS (0.0 KB)
+2026-04-30 16:00:20,513 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/traffic_trend → 4 blobs in processed-data
+2026-04-30 16:00:20,514 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/traffic_trend
+2026-04-30 16:00:20,514 | INFO     | batch.rail_processor | Running B2: network segment statistics
+2026-04-30 16:00:20,695 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_network_stats
+2026-04-30 16:00:20,939 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/network_stats
+2026-04-30 16:00:20,952 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/part-00000-04653683-51fd-4976-a520-84eefc4e7aeb-c000.snappy.parquet (2.1 KB)
+2026-04-30 16:00:20,974 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:20,991 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/.part-00000-04653683-51fd-4976-a520-84eefc4e7aeb-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:20,997 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/_SUCCESS (0.0 KB)
+2026-04-30 16:00:20,998 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/network_stats → 4 blobs in processed-data
+2026-04-30 16:00:20,999 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/network_stats
+2026-04-30 16:00:20,999 | INFO     | batch.rail_processor | Running B3: traffic breakdown by metric type
+2026-04-30 16:00:21,450 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_pivot
+2026-04-30 16:00:21,873 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_pivot
+2026-04-30 16:00:21,887 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/.part-00000-921cdff9-78b9-4e89-9b33-f0bdcdcdf71c-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:21,900 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:21,911 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/part-00000-921cdff9-78b9-4e89-9b33-f0bdcdcdf71c-c000.snappy.parquet (2.5 KB)
+2026-04-30 16:00:21,917 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/_SUCCESS (0.0 KB)
+2026-04-30 16:00:21,918 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/traffic_pivot → 4 blobs in processed-data
+2026-04-30 16:00:21,918 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/traffic_pivot
+2026-04-30 16:00:21,919 | INFO     | batch.rail_processor | Rail data batch pipeline completed successfully
+2026-04-30 16:00:21,919 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:00:22,261 | INFO     | pipeline_runner | Rail batch complete
+2026-04-30 16:00:22,264 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:00:22,265 | INFO     | pipeline_runner | STAGE 4: Real-time streaming pipeline (Kafka + Spark)
+2026-04-30 16:00:22,266 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:00:22,308 | INFO     | pipeline_runner | Kafka producer started (thread: kafka-producer)
+2026-04-30 16:00:22,656 | INFO     | streaming.weather_producer | Parsed 1369 station records from /app/data/raw/showdata.json
+2026-04-30 16:00:22,771 | INFO     | streaming.weather_producer | Starting Kafka producer → topic=ireland-weather-stream  servers=kafka:29092
+2026-04-30 16:00:22,772 | INFO     | streaming.weather_producer | Starting stream cycle 1 (1369 records)
+2026-04-30 16:00:27,315 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-Weather-Streaming  master=local[*]
+2026-04-30 16:00:27,423 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:00:27,425 | INFO     | streaming.weather_consumer | Connecting to Kafka: servers=kafka:29092 topic=ireland-weather-stream
+2026-04-30 16:00:27,918 | INFO     | streaming.weather_consumer | Streaming pipeline started – 4 active queries
+2026-04-30 16:00:27,918 | INFO     | streaming.weather_consumer | Running for 60 seconds then stopping
+2026-04-30 16:00:30,416 | INFO     | streaming.weather_consumer | Writing streaming batch 1 → /tmp/streaming/weather/stream/raw/batch_00000001
+2026-04-30 16:00:30,416 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:weather_stream
+2026-04-30 16:00:30,584 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/.part-00000-4202d304-8ad4-4ea6-afa7-5b7ca73cfef9-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:00:30,602 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:00:30,630 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/part-00000-4202d304-8ad4-4ea6-afa7-5b7ca73cfef9-c000.snappy.parquet (3.5 KB)
+2026-04-30 16:00:30,640 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/_SUCCESS (0.0 KB)
+2026-04-30 16:00:30,641 | INFO     | utils.azure_utils | Uploaded directory /tmp/streaming/weather/stream/raw/batch_00000001 → 4 blobs in processed-data
+2026-04-30 16:00:30,745 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:analysis_weather_windows
+2026-04-30 16:00:33,162 | INFO     | streaming.weather_producer | Sent 100 messages to ireland-weather-stream
+2026-04-30 16:00:40,134 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:weather_stream
+2026-04-30 16:00:43,298 | INFO     | streaming.weather_producer | Sent 200 messages to ireland-weather-stream
+2026-04-30 16:00:50,095 | INFO     | streaming.weather_consumer | Writing micro-batch 3 to MongoDB:weather_stream
+2026-04-30 16:00:53,060 | INFO     | streaming.weather_producer | Sent 300 messages to ireland-weather-stream
+2026-04-30 16:01:00,108 | INFO     | streaming.weather_consumer | Writing streaming batch 2 → /tmp/streaming/weather/stream/raw/batch_00000002
+2026-04-30 16:01:00,112 | INFO     | streaming.weather_consumer | Writing micro-batch 4 to MongoDB:weather_stream
+2026-04-30 16:01:00,278 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/.part-00000-2a5467cc-6c3a-4102-b73b-a88237ec97b9-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:01:00,291 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:01:00,303 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/part-00000-2a5467cc-6c3a-4102-b73b-a88237ec97b9-c000.snappy.parquet (12.5 KB)
+2026-04-30 16:01:00,310 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/_SUCCESS (0.0 KB)
+2026-04-30 16:01:00,310 | INFO     | utils.azure_utils | Uploaded directory /tmp/streaming/weather/stream/raw/batch_00000002 → 4 blobs in processed-data
+2026-04-30 16:01:00,414 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:analysis_weather_windows
+2026-04-30 16:01:03,130 | INFO     | streaming.weather_producer | Sent 400 messages to ireland-weather-stream
+2026-04-30 16:01:10,129 | INFO     | streaming.weather_consumer | Writing micro-batch 5 to MongoDB:weather_stream
+2026-04-30 16:01:13,243 | INFO     | streaming.weather_producer | Sent 500 messages to ireland-weather-stream
+2026-04-30 16:01:13,245 | INFO     | streaming.weather_producer | Reached max_messages=500 – stopping
+2026-04-30 16:01:13,247 | INFO     | streaming.weather_producer | Producer closed – total messages sent: 500
+2026-04-30 16:01:20,101 | INFO     | streaming.weather_consumer | Writing micro-batch 6 to MongoDB:weather_stream
+2026-04-30 16:01:27,312 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:01:27,437 | INFO     | pipeline_runner | Streaming pipeline finished
+2026-04-30 16:01:27,439 | INFO     | pipeline_runner | Pipeline completed successfully in 101.7 seconds
+2026-04-30 16:43:37,394 | INFO     | pipeline_runner | Ireland Rail Big Data Pipeline starting
+2026-04-30 16:43:37,396 | INFO     | pipeline_runner | Mode: batch_only=False stream_only=False smoke_test=True
+2026-04-30 16:43:37,399 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:43:37,400 | INFO     | pipeline_runner | STAGE 1: Raw data ingestion → Azure Blob Storage
+2026-04-30 16:43:37,401 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:43:37,955 | INFO     | batch.ingest | Azure Blob containers verified/created
+2026-04-30 16:43:37,958 | INFO     | batch.ingest | Uploading GTFS zip to Azure Blob...
+2026-04-30 16:43:42,862 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/GTFS_Realtime.zip (84541.0 KB)
+2026-04-30 16:43:42,867 | INFO     | batch.ingest | GTFS already extracted - skipping extraction
+2026-04-30 16:43:42,919 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/stops.txt (613.3 KB)
+2026-04-30 16:43:42,955 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/routes.txt (24.0 KB)
+2026-04-30 16:43:43,281 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/trips.txt (10374.5 KB)
+2026-04-30 16:43:53,059 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/gtfs/extracted/stop_times.txt (230087.2 KB)
+2026-04-30 16:43:53,085 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/csv/rail_network.csv (19.2 KB)
+2026-04-30 16:43:53,113 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/csv/rail_traffic.csv (13.6 KB)
+2026-04-30 16:43:53,792 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/raw-data/json/showdata.json (16168.0 KB)
+2026-04-30 16:43:53,805 | INFO     | utils.azure_utils | Container raw-data contains 8 blobs
+2026-04-30 16:43:53,807 | INFO     | batch.ingest | == Azure Blob raw-data container now contains 8 blobs ==
+2026-04-30 16:43:53,808 | INFO     | batch.ingest |     blob: csv/rail_network.csv
+2026-04-30 16:43:53,809 | INFO     | batch.ingest |     blob: csv/rail_traffic.csv
+2026-04-30 16:43:53,810 | INFO     | batch.ingest |     blob: gtfs/GTFS_Realtime.zip
+2026-04-30 16:43:53,811 | INFO     | batch.ingest |     blob: gtfs/extracted/routes.txt
+2026-04-30 16:43:53,813 | INFO     | batch.ingest |     blob: gtfs/extracted/stop_times.txt
+2026-04-30 16:43:53,813 | INFO     | batch.ingest |     blob: gtfs/extracted/stops.txt
+2026-04-30 16:43:53,814 | INFO     | batch.ingest |     blob: gtfs/extracted/trips.txt
+2026-04-30 16:43:53,815 | INFO     | batch.ingest |     blob: json/showdata.json
+2026-04-30 16:43:53,815 | INFO     | batch.ingest | Ingestion complete - 4 datasets uploaded to Azure Blob
+2026-04-30 16:43:53,818 | INFO     | pipeline_runner | Ingestion complete: 8 datasets uploaded
+2026-04-30 16:43:53,821 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:43:53,822 | INFO     | pipeline_runner | STAGE 2: GTFS batch processing (Apache Spark)
+2026-04-30 16:43:53,822 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:43:54,421 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-GTFS-Batch  master=local[*]
+2026-04-30 16:43:58,055 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:43:58,070 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/stops.txt → /tmp/spark_input/gtfs/stops.txt
+2026-04-30 16:43:58,071 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded stops.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:43:58,080 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/routes.txt → /tmp/spark_input/gtfs/routes.txt
+2026-04-30 16:43:58,081 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded routes.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:43:58,169 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/trips.txt → /tmp/spark_input/gtfs/trips.txt
+2026-04-30 16:43:58,171 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded trips.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:44:02,236 | INFO     | utils.azure_utils | Downloaded blob gtfs/extracted/stop_times.txt → /tmp/spark_input/gtfs/stop_times.txt
+2026-04-30 16:44:02,237 | INFO     | batch.gtfs_processor | [Spark↔Blob] Downloaded stop_times.txt from Azure Blob -> /tmp/spark_input/gtfs
+2026-04-30 16:44:02,239 | INFO     | batch.gtfs_processor | All GTFS files downloaded from Azure Blob to /tmp/spark_input/gtfs - Spark will read from here
+2026-04-30 16:44:02,241 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/stops.txt
+2026-04-30 16:44:04,454 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/routes.txt
+2026-04-30 16:44:04,512 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/trips.txt
+2026-04-30 16:44:04,558 | INFO     | batch.gtfs_processor | Loading GTFS file: /tmp/spark_input/gtfs/stop_times.txt
+2026-04-30 16:44:09,374 | INFO     | batch.gtfs_processor | Loaded: stops=10234 routes=412 trips=127156 stop_times=~large
+2026-04-30 16:44:09,415 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_stops
+2026-04-30 16:44:11,952 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_stops
+2026-04-30 16:44:11,993 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_routes
+2026-04-30 16:44:12,290 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_routes
+2026-04-30 16:44:12,292 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: gtfs_trips
+2026-04-30 16:44:15,034 | INFO     | batch.gtfs_processor | MongoDB write complete: gtfs_trips
+2026-04-30 16:44:15,039 | INFO     | batch.gtfs_processor | Running A1: route type distribution
+2026-04-30 16:44:16,049 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_route_types
+2026-04-30 16:44:16,855 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_route_types
+2026-04-30 16:44:18,488 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/route_type_distribution
+2026-04-30 16:44:18,519 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:18,553 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/part-00000-6edcdea3-b3dc-489d-bb9d-f009b296075d-c000.snappy.parquet (1.0 KB)
+2026-04-30 16:44:18,573 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/.part-00000-6edcdea3-b3dc-489d-bb9d-f009b296075d-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:18,583 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/route_type_distribution/_SUCCESS (0.0 KB)
+2026-04-30 16:44:18,584 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/route_type_distribution → 4 blobs in processed-data
+2026-04-30 16:44:18,585 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/route_type_distribution
+2026-04-30 16:44:18,586 | INFO     | batch.gtfs_processor | Running A2: busiest stops
+2026-04-30 16:44:23,517 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_busiest_stops
+2026-04-30 16:44:24,336 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_busiest_stops
+2026-04-30 16:44:24,986 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/busiest_stops
+2026-04-30 16:44:25,013 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/part-00000-355ccc54-aca7-4f65-a352-8e8ac34f197f-c000.snappy.parquet (5.4 KB)
+2026-04-30 16:44:25,026 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/.part-00000-355ccc54-aca7-4f65-a352-8e8ac34f197f-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:44:25,044 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:25,057 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/busiest_stops/_SUCCESS (0.0 KB)
+2026-04-30 16:44:25,065 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/busiest_stops → 4 blobs in processed-data
+2026-04-30 16:44:25,066 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/busiest_stops
+2026-04-30 16:44:25,068 | INFO     | batch.gtfs_processor | Running A3: service coverage
+2026-04-30 16:44:25,318 | INFO     | batch.gtfs_processor | Writing DataFrame to MongoDB collection: analysis_service_coverage
+2026-04-30 16:44:25,605 | INFO     | batch.gtfs_processor | MongoDB write complete: analysis_service_coverage
+2026-04-30 16:44:25,896 | INFO     | batch.gtfs_processor | Parquet saved locally: /tmp/processed/gtfs/analysis/service_coverage
+2026-04-30 16:44:25,921 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/.part-00000-4cd89f82-2bb6-407e-8063-5a4b4c16635c-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:25,944 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/part-00000-4cd89f82-2bb6-407e-8063-5a4b4c16635c-c000.snappy.parquet (1.6 KB)
+2026-04-30 16:44:25,964 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:25,974 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/gtfs/analysis/service_coverage/_SUCCESS (0.0 KB)
+2026-04-30 16:44:25,975 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/gtfs/analysis/service_coverage → 4 blobs in processed-data
+2026-04-30 16:44:25,976 | INFO     | batch.gtfs_processor | Azure upload complete: gtfs/analysis/service_coverage
+2026-04-30 16:44:25,748 | INFO     | utils.mongo_utils | Connected to MongoDB at mongodb://mongo:27017/
+2026-04-30 16:44:25,842 | INFO     | utils.mongo_utils | Created index stop_lat_1_stop_lon_1 on gtfs_stops
+2026-04-30 16:44:25,889 | INFO     | utils.mongo_utils | Created index route_type_1 on gtfs_routes
+2026-04-30 16:44:25,890 | INFO     | batch.gtfs_processor | GTFS batch pipeline completed successfully
+2026-04-30 16:44:25,891 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:44:26,207 | INFO     | pipeline_runner | GTFS batch complete
+2026-04-30 16:44:26,219 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:44:26,223 | INFO     | pipeline_runner | STAGE 3: Rail network + traffic batch processing (Spark)
+2026-04-30 16:44:26,229 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:44:26,243 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-RailData-Batch  master=local[*]
+2026-04-30 16:44:26,381 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:44:26,395 | INFO     | batch.rail_processor | Loading rail network CSV: /app/data/raw/rail_network.csv
+2026-04-30 16:44:26,944 | INFO     | batch.rail_processor | Loading rail traffic CSV: /app/data/raw/rail_traffic.csv
+2026-04-30 16:44:28,236 | INFO     | batch.rail_processor | Network segments: 479 | Traffic records: 132
+2026-04-30 16:44:28,237 | INFO     | batch.rail_processor | Writing to MongoDB: rail_network
+2026-04-30 16:44:28,406 | INFO     | batch.rail_processor | Writing to MongoDB: rail_traffic
+2026-04-30 16:44:28,661 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/network
+2026-04-30 16:44:28,679 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:28,693 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/.part-00000-eabc614c-505b-456a-a658-795c09a82d41-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:44:28,707 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/part-00000-eabc614c-505b-456a-a658-795c09a82d41-c000.snappy.parquet (15.5 KB)
+2026-04-30 16:44:28,729 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/network/_SUCCESS (0.0 KB)
+2026-04-30 16:44:28,740 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/cleaned/network → 4 blobs in processed-data
+2026-04-30 16:44:28,747 | INFO     | batch.rail_processor | Azure upload complete: rail/cleaned/network
+2026-04-30 16:44:28,882 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/cleaned/traffic
+2026-04-30 16:44:28,897 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/.part-00000-e42b7c2d-a6f2-4ad5-8ccd-e553ce0ff551-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:28,910 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:28,963 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/part-00000-e42b7c2d-a6f2-4ad5-8ccd-e553ce0ff551-c000.snappy.parquet (4.6 KB)
+2026-04-30 16:44:28,980 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/cleaned/traffic/_SUCCESS (0.0 KB)
+2026-04-30 16:44:28,991 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/cleaned/traffic → 4 blobs in processed-data
+2026-04-30 16:44:28,998 | INFO     | batch.rail_processor | Azure upload complete: rail/cleaned/traffic
+2026-04-30 16:44:29,000 | INFO     | batch.rail_processor | Running B1: passenger traffic trend with YoY change
+2026-04-30 16:44:29,534 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_trend
+2026-04-30 16:44:30,111 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_trend
+2026-04-30 16:44:30,126 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/.part-00000-469c8e99-1191-4e12-b194-84f7fde0cb8a-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:30,139 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/part-00000-469c8e99-1191-4e12-b194-84f7fde0cb8a-c000.snappy.parquet (2.5 KB)
+2026-04-30 16:44:30,155 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:30,165 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_trend/_SUCCESS (0.0 KB)
+2026-04-30 16:44:30,166 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/traffic_trend → 4 blobs in processed-data
+2026-04-30 16:44:30,166 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/traffic_trend
+2026-04-30 16:44:30,167 | INFO     | batch.rail_processor | Running B2: network segment statistics
+2026-04-30 16:44:30,404 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_network_stats
+2026-04-30 16:44:30,750 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/network_stats
+2026-04-30 16:44:30,766 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/part-00000-cef704c6-10a9-4600-863f-d4cbda732209-c000.snappy.parquet (2.1 KB)
+2026-04-30 16:44:30,784 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/.part-00000-cef704c6-10a9-4600-863f-d4cbda732209-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:30,797 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:30,807 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/network_stats/_SUCCESS (0.0 KB)
+2026-04-30 16:44:30,808 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/network_stats → 4 blobs in processed-data
+2026-04-30 16:44:30,809 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/network_stats
+2026-04-30 16:44:30,810 | INFO     | batch.rail_processor | Running B3: traffic breakdown by metric type
+2026-04-30 16:44:31,458 | INFO     | batch.rail_processor | Writing to MongoDB: analysis_traffic_pivot
+2026-04-30 16:44:32,071 | INFO     | batch.rail_processor | Parquet saved locally: /tmp/processed/rail/analysis/traffic_pivot
+2026-04-30 16:44:32,158 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/.part-00000-1a1cee2c-2767-439e-bc61-babbae1ff3eb-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:32,185 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:32,208 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/part-00000-1a1cee2c-2767-439e-bc61-babbae1ff3eb-c000.snappy.parquet (2.5 KB)
+2026-04-30 16:44:32,228 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/rail/analysis/traffic_pivot/_SUCCESS (0.0 KB)
+2026-04-30 16:44:32,233 | INFO     | utils.azure_utils | Uploaded directory /tmp/processed/rail/analysis/traffic_pivot → 4 blobs in processed-data
+2026-04-30 16:44:32,238 | INFO     | batch.rail_processor | Azure upload complete: rail/analysis/traffic_pivot
+2026-04-30 16:44:32,244 | INFO     | batch.rail_processor | Rail data batch pipeline completed successfully
+2026-04-30 16:44:32,252 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:44:32,369 | INFO     | pipeline_runner | Rail batch complete
+2026-04-30 16:44:32,370 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:44:32,371 | INFO     | pipeline_runner | STAGE 4: Real-time streaming pipeline (Kafka + Spark)
+2026-04-30 16:44:32,373 | INFO     | pipeline_runner | ============================================================
+2026-04-30 16:44:32,474 | INFO     | pipeline_runner | Kafka producer started (thread: kafka-producer)
+2026-04-30 16:44:32,853 | INFO     | streaming.weather_producer | Parsed 1369 station records from /app/data/raw/showdata.json
+2026-04-30 16:44:32,985 | INFO     | streaming.weather_producer | Starting Kafka producer → topic=ireland-weather-stream  servers=kafka:29092
+2026-04-30 16:44:32,986 | INFO     | streaming.weather_producer | Starting stream cycle 1 (1369 records)
+2026-04-30 16:44:37,491 | INFO     | utils.spark_utils | Initialising SparkSession: IrelandRail-Weather-Streaming  master=local[*]
+2026-04-30 16:44:37,619 | INFO     | utils.spark_utils | SparkSession ready (version 3.5.1)
+2026-04-30 16:44:37,626 | INFO     | streaming.weather_consumer | Connecting to Kafka: servers=kafka:29092 topic=ireland-weather-stream
+2026-04-30 16:44:38,514 | INFO     | streaming.weather_consumer | Streaming pipeline started – 4 active queries
+2026-04-30 16:44:38,515 | INFO     | streaming.weather_consumer | Running for 60 seconds then stopping
+2026-04-30 16:44:39,872 | INFO     | streaming.weather_consumer | Writing streaming batch 0 → /tmp/streaming/weather/stream/raw/batch_00000000
+2026-04-30 16:44:39,872 | INFO     | streaming.weather_consumer | Writing micro-batch 0 to MongoDB:weather_stream
+2026-04-30 16:44:40,106 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000000/part-00000-1782ee3f-23a7-49c5-b29b-0ad56085faa0-c000.snappy.parquet (2.9 KB)
+2026-04-30 16:44:40,123 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000000/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:44:40,142 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000000/.part-00000-1782ee3f-23a7-49c5-b29b-0ad56085faa0-c000.snappy.parquet.crc (0.0 KB)
+2026-04-30 16:44:40,151 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000000/_SUCCESS (0.0 KB)
+2026-04-30 16:44:40,152 | INFO     | utils.azure_utils | Uploaded directory /tmp/streaming/weather/stream/raw/batch_00000000 → 4 blobs in processed-data
+2026-04-30 16:44:40,191 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:weather_stream
+2026-04-30 16:44:40,400 | INFO     | streaming.weather_consumer | Writing micro-batch 0 to MongoDB:analysis_weather_windows
+2026-04-30 16:44:42,974 | INFO     | streaming.weather_producer | Sent 100 messages to ireland-weather-stream
+2026-04-30 16:44:50,127 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:weather_stream
+2026-04-30 16:44:53,149 | INFO     | streaming.weather_producer | Sent 200 messages to ireland-weather-stream
+2026-04-30 16:45:00,166 | INFO     | streaming.weather_consumer | Writing micro-batch 3 to MongoDB:weather_stream
+2026-04-30 16:45:00,169 | INFO     | streaming.weather_consumer | Writing streaming batch 1 → /tmp/streaming/weather/stream/raw/batch_00000001
+2026-04-30 16:45:00,399 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/.part-00000-b56d2a87-0599-4c9e-9bc5-72225241a9f5-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:45:00,412 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:45:00,431 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/part-00000-b56d2a87-0599-4c9e-9bc5-72225241a9f5-c000.snappy.parquet (9.6 KB)
+2026-04-30 16:45:00,442 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000001/_SUCCESS (0.0 KB)
+2026-04-30 16:45:00,443 | INFO     | utils.azure_utils | Uploaded directory /tmp/streaming/weather/stream/raw/batch_00000001 → 4 blobs in processed-data
+2026-04-30 16:45:00,585 | INFO     | streaming.weather_consumer | Writing micro-batch 1 to MongoDB:analysis_weather_windows
+2026-04-30 16:45:03,039 | INFO     | streaming.weather_producer | Sent 300 messages to ireland-weather-stream
+2026-04-30 16:45:10,117 | INFO     | streaming.weather_consumer | Writing micro-batch 4 to MongoDB:weather_stream
+2026-04-30 16:45:13,343 | INFO     | streaming.weather_producer | Sent 400 messages to ireland-weather-stream
+2026-04-30 16:45:20,165 | INFO     | streaming.weather_consumer | Writing micro-batch 5 to MongoDB:weather_stream
+2026-04-30 16:45:23,535 | INFO     | streaming.weather_producer | Sent 500 messages to ireland-weather-stream
+2026-04-30 16:45:23,537 | INFO     | streaming.weather_producer | Reached max_messages=500 – stopping
+2026-04-30 16:45:23,539 | INFO     | streaming.weather_producer | Producer closed – total messages sent: 500
+2026-04-30 16:45:30,158 | INFO     | streaming.weather_consumer | Writing streaming batch 2 → /tmp/streaming/weather/stream/raw/batch_00000002
+2026-04-30 16:45:30,159 | INFO     | streaming.weather_consumer | Writing micro-batch 6 to MongoDB:weather_stream
+2026-04-30 16:45:30,834 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/part-00000-2f3afef5-5925-4ab6-bf41-80709cfb644d-c000.snappy.parquet (10.3 KB)
+2026-04-30 16:45:30,857 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/.part-00000-2f3afef5-5925-4ab6-bf41-80709cfb644d-c000.snappy.parquet.crc (0.1 KB)
+2026-04-30 16:45:30,871 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/._SUCCESS.crc (0.0 KB)
+2026-04-30 16:45:30,880 | INFO     | utils.azure_utils | Uploaded → http://azurite:10000/devstoreaccount1/processed-data/weather/stream/raw/batch_00000002/_SUCCESS (0.0 KB)
+2026-04-30 16:45:30,886 | INFO     | utils.azure_utils | Uploaded directory /tmp/streaming/weather/stream/raw/batch_00000002 → 4 blobs in processed-data
+2026-04-30 16:45:30,993 | INFO     | streaming.weather_consumer | Writing micro-batch 2 to MongoDB:analysis_weather_windows
+2026-04-30 16:45:38,072 | INFO     | utils.spark_utils | Stopping SparkSession
+2026-04-30 16:45:38,313 | INFO     | pipeline_runner | Streaming pipeline finished
+2026-04-30 16:45:38,315 | INFO     | pipeline_runner | Pipeline completed successfully in 120.9 seconds
