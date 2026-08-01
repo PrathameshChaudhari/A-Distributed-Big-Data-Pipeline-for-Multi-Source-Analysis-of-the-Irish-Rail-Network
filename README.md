@@ -1,4 +1,4 @@
-# 🚆 Ireland Rail Big Data Pipeline
+#  Ireland Rail Big Data Pipeline
 
 **Author:** Prathamesh Yeshwant Chaudhari
 
@@ -6,7 +6,7 @@ A fully containerized, distributed Big Data pipeline that ingests, processes, an
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 * **Batch Processing:** Apache Spark 3.5.1
 * **Real-Time Streaming:** Apache Kafka
 * **Storage / Ingestion:** Azure Blob Storage (Azurite local emulator)
@@ -16,7 +16,7 @@ A fully containerized, distributed Big Data pipeline that ingests, processes, an
 
 ---
 
-## 📋 Prerequisites
+##  Prerequisites
 Before running the pipeline, ensure your system meets the following requirements:
 - **Docker Desktop** (>= 24.0) with Docker Compose V2
 - **Memory:** Minimum 8 GB RAM allocated to Docker
@@ -25,7 +25,7 @@ Before running the pipeline, ensure your system meets the following requirements
 
 ---
 
-## 🚀 Quick Start Guide
+##  Quick Start Guide
 
 ### Step 1: Place Raw Data Files
 Copy the four source datasets into the `data/raw/` directory by executing the setup script:
@@ -78,7 +78,7 @@ docker compose run pipeline python pipeline_runner.py
 
 ---
 
-## 📊 Follow-Up Analysis (Jupyter Notebook)
+##  Follow-Up Analysis (Jupyter Notebook)
 
 You can launch the analytical notebooks either directly on your host machine or safely via Docker.
 
@@ -97,7 +97,7 @@ docker compose run --service-ports pipeline jupyter notebook \
 
 ---
 
-## ⚙️ Pipeline Stages Architecture
+##  Pipeline Stages Architecture
 
 * **Stage 1 (Ingestion):** `batch/ingest.py`
   * Uploads all raw datasets to Azure Blob Storage (Azurite, raw-data container).
@@ -110,7 +110,7 @@ docker compose run --service-ports pipeline jupyter notebook \
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 ireland_rail_pipeline/
@@ -146,7 +146,7 @@ ireland_rail_pipeline/
 
 ---
 
-## 🖥️ Monitoring UIs & Administration
+##  Monitoring UIs & Administration
 
 Access the following local dashboards to monitor your pipeline's health and throughput:
 
